@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Portfolio</title>
+    <meta
+      name="description"
+      content="Turning complex workflows into smart, actionable software through data analytics, computer vision, and structured system design."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07111f;
+        --surface: #101b2d;
+        --surface-2: #16253d;
+        --text: #f4f7fb;
+        --muted: #a5b1c2;
+        --accent: #68d391;
+        --accent-2: #60a5fa;
+        --border: rgba(255, 255, 255, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, var(--bg), #0f1b2c 55%, #111f36);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        background: rgba(7, 17, 31, 0.85);
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+      }
+
+      .logo {
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.2rem;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        padding: 5rem 0 4rem;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid rgba(104, 211, 145, 0.25);
+        background: rgba(104, 211, 145, 0.12);
+        color: var(--accent);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.3rem);
+        line-height: 1.1;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 640px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 1.2rem;
+        border-radius: 999px;
+        font-weight: 600;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #031018;
+      }
+
+      .btn-secondary {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+        border: 1px solid var(--border);
+        border-radius: 1.25rem;
+        padding: 1.5rem;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+      }
+
+      .profile-card {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .avatar {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 1rem;
+        background: radial-gradient(circle at top, rgba(96,165,250,0.55), rgba(7,17,31,0.95));
+        border: 1px solid var(--border);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font-size: 4rem;
+        font-weight: 800;
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      section {
+        padding: 2.3rem 0;
+      }
+
+      .section-title {
+        font-size: 1.45rem;
+        margin-bottom: 1rem;
+      }
+
+      .grid-2,
+      .grid-3 {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: 0.8rem;
+      }
+
+      .chip {
+        padding: 0.55rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.06);
+        color: var(--muted);
+        border: 1px solid var(--border);
+        font-size: 0.92rem;
+      }
+
+      .project-item,
+      .experience-item {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .project-item:last-child,
+      .experience-item:last-child {
+        border-bottom: none;
+      }
+
+      .project-item h3,
+      .experience-item h3 {
+        margin-bottom: 0.35rem;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      footer {
+        padding: 2rem 0 3rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 820px) {
+        .container {
+          width: min(1120px, calc(100% - 1.25rem));
+        }
+
+        .hero,
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding: 3rem 0 2rem;
+          gap: 1.25rem;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .logo {
+          font-size: 0.9rem;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .card {
+          padding: 1.25rem;
+        }
+
+        .profile-card {
+          max-width: 420px;
+          margin: 0 auto;
+        }
+
+        .avatar {
+          max-width: 280px;
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 0.8rem;
+        }
+
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        .section-title {
+          font-size: 1.25rem;
+        }
+
+        section {
+          padding: 1.4rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#home" class="logo">ANN RIZLE GABARLAN</a>
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="container hero">
+        <div>
+          <h2 style="font-size: 3rem; letter-spacing: 0.1em; text-transform: uppercase; color: white(--accent); margin-bottom: 0.5rem;">Ann Rizle Gabarlan</h2>
+          <span class="eyebrow">Product Designer & Frontend Designer</span>
+          <h1>Crafting elegant digital experiences that feel effortless.</h1>
+          <p>
+           Designing bold visuals and intuitive UI to turn complex concepts into effortless digital and products polished user journeys that help brands stand out and grow.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="card profile-card">
+          <div class="avatar"><img src="Ann Gabarlan.jpg" alt="Ann Rizle Gabarlan"></div>
+          <h2>Ann Rizle Gabarlan</h2>
+          <p class="muted">Based in Philippines · Available for freelance and part-time opportunities</p>
+          <div class="chip-list">
+            <span class="chip">UI/UX</span>
+            <span class="chip">React</span>
+            <span class="chip">Accessibility</span>
+            <span class="chip">Brand Strategy</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="card">
+          <p class="muted">
+         "I am a dedicated student passionate about leveraging data science, machine learning, and structured software development to solve real-world operational challenges. 
+            Through hands-on experience in predictive modeling, process modeling, and full-scale capstone development, I focus on building intuitive systems that convert complex processes into actionable insights."
+          </p>
+        </div>
+      </section>
+
+      <section id="skills" class="container">
+        <h2 class="section-title">Core Skills</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Design</h3>
+            <p class="muted">Graphics design, prototyping, visual design, and design systems.</p>
+          </div>
+          <div class="card">
+            <h3>Development</h3>
+            <p class="muted">Modern frontend development with HTML, CSS, and JavaScript.</p>
+          </div>
+          <div class="card">
+            <h3>Strategy</h3>
+            <p class="muted">Research, product thinking, and user-centered solutions for growth.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="container">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="card">
+          <div class="project-item">
+            <h3>BASD System</h3>
+            <p class="muted">BASD is the arm of the institution that manages business units and campus facilities. 
+                They handle everything non-academic that generates revenue or supports daily service delivery, and my project helps streamline those exact operations.".</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="card">
+          <div class="experience-item">
+            <h3>Project Manager — BASD System</h3>
+            <p class="muted">Managed the development and implementation of the BASD system to streamline business operations.</p>
+          </div>
+          <div class="experience-item">
+            <h3>Develop & Deliver —Start-Up Sundayag </h3>
+            <p class="muted">Developed responsive interfaces and improved product performance through thoughtful implementation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="card">
+          <p class="muted">Feel free to reach out if you have any questions or would like to collaborate!</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="gabarlan.annrizle@example.com">gabarlan.annrizle@example.com</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 Ann Rizle Gabarlan. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
